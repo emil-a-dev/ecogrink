@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетинговый аудит EcoDrink | План и организация</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-900: #1e293b;
+            --gray-800: #334155;
+            --gray-700: #475569;
+            --gray-600: #64748b;
+            --gray-100: #f1f5f9;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+            --gradient-2: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-800);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: var(--primary-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--gray-600);
+            font-size: 1.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: var(--gradient-1);
+            color: var(--white);
+        }
+
+        th {
+            padding: 1.25rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        tr:hover td {
+            background: var(--gray-100);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Task Sections */
+        .task-section {
+            margin-bottom: 4rem;
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .task-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .task-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Interactive Elements */
+        .accordion {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: var(--gray-100);
+        }
+
+        .accordion-header h4 {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--gray-100);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: var(--gray-700);
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--primary);
+            margin-top: 0.25rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--white);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            transform: translateX(-5px);
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-100);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 4px;
+            transition: width 1s ease;
+            width: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--white);
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: var(--dark);
+            color: var(--white);
+            border-radius: 1.5rem;
+            padding: 4rem;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-card h4 {
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-card ul {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .summary-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .summary-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--gray-600);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-section {
+                padding: 2rem;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .nav, .scroll-indicator, .btn {
+                display: none;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 2rem;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                EcoDrink Audit
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#goals">Цели</a></li>
+                <li><a href="#plan">План</a></li>
+                <li><a href="#objects">Объекты</a></li>
+                <li><a href="#methods">Методы</a></li>
+                <li><a href="#organization">Организация</a></li>
+                <li><a href="#report">Отчет</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-clipboard-check"></i>
+                Практическое задание №4
+            </div>
+            <h1>Планирование и организация <span>маркетингового аудита</span></h1>
+            <p class="hero-subtitle">
+                Комплексный анализ маркетинговой деятельности компании EcoDrink: 
+                выявление проблем, разработка рекомендаций и стратегия восстановления 
+                конкурентных позиций
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">-12%</span>
+                    <span class="stat-label">Падение продаж</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">13%</span>
+                    <span class="stat-label">Доля рынка</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Лет на рынке</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- Task 1: Goals -->
+    <section id="goals" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">1</div>
+            <div>
+                <h2 class="task-title">Определение целей аудита</h2>
+                <p class="section-desc">Систематизация проблем и формулировка целевых ориентиров</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Проблема</th>
+                        <th>Цель аудита</th>
+                        <th>Ожидаемый результат</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Снижение объема продаж на 12%</td>
+                        <td>Выявление факторов снижения продаж и точек роста</td>
+                        <td>План мероприятий по восстановлению объема продаж на уровень 100%+</td>
+                        <td><span class="badge badge-danger">Критично</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Уменьшение доли рынка с 18% до 13%</td>
+                        <td>Анализ конкурентной среды и позиционирования</td>
+                        <td>Стратегия возврата утраченной доли рынка</td>
+                        <td><span class="badge badge-danger">Критично</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Снижение эффективности рекламных кампаний</td>
+                        <td>Оценка ROI маркетинговых коммуникаций</td>
+                        <td>Оптимизированный медиа-микс с повышением ROMI на 25%</td>
+                        <td><span class="badge badge-warning">Важно</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Появление новых сильных конкурентов</td>
+                        <td>Конкурентный анализ и аудит дифференциации</td>
+                        <td>Уникальное торговое предложение (УТП) и план контрмер</td>
+                        <td><span class="badge badge-warning">Важно</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Отсутствие систематического анализа</td>
+                        <td>Внедрение системы маркетинговой аналитики</td>
+                        <td>Ежемесячная система мониторинга KPI</td>
+                        <td><span class="badge badge-success">Системное</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Task 2: Plan -->
+    <section id="plan" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">2</div>
+            <div>
+                <h2 class="task-title">Разработка плана аудита</h2>
+                <p class="section-desc">Этапы проведения аудита с распределением ответственности</p>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Неделя 1</div>
+                <div class="timeline-content">
+                    <h4>Подготовительный этап</h4>
+                    <p>Формирование аудиторской группы, сбор документации, разработка методологии и инструментария. Определение границ аудита.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge badge-success">Руководитель проекта</span>
+                        <span class="badge badge-success">Внешний консультант</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Неделя 2-3</div>
+                <div class="timeline-content">
+                    <h4>Сбор данных и диагностика</h4>
+                    <p>Интервью с сотрудниками, анализ внутренней документации, исследование рынка, конкурентный анализ, опросы клиентов.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge badge-success">Аналитики</span>
+                        <span class="badge badge-success">Отдел маркетинга</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Неделя 4</div>
+                <div class="timeline-content">
+                    <h4>Анализ и обработка</h4>
+                    <p>Обработка собранных данных, SWOT-анализ, оценка эффективности маркетингового комплекса (4P), выявление проблемных зон.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge badge-success">Аудиторская группа</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Неделя 5</div>
+                <div class="timeline-content">
+                    <h4>Формирование отчета</h4>
+                    <p>Подготовка итогового документа с выводами и рекомендациями. Презентация результатов руководству.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="badge badge-success">Все участники</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Task 3: Objects -->
+    <section id="objects" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">3</div>
+            <div>
+                <h2 class="task-title">Объекты аудита</h2>
+                <p class="section-desc">Элементы маркетинга, подлежащие проверке</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <div class="accordion-item active">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-globe"></i> Маркетинговая среда (Макросреда)</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Что проверяется:</strong> PEST-анализ (Политические, Экономические, Социальные, Технологические факторы), демографические тренды, экологические требования к упаковке напитков.<br><br>
+                        <strong>Методы:</strong> Анализ отраслевых отчетов, статистических данных, мониторинг регуляторных изменений.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-chess"></i> Маркетинговая стратегия</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Что проверяется:</strong> Целевые сегменты, позиционирование бренда, конкурентные преимущества, стратегия роста (проникновение/развитие/диверсификация).<br><br>
+                        <strong>Методы:</strong> Анализ стратегических документов, сравнение с лучшими практиками отрасли.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-sitemap"></i> Маркетинговая организация</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Что проверяется:</strong> Структура отдела маркетинга, распределение функций, квалификация персонала, взаимодействие с отделом продаж.<br><br>
+                        <strong>Методы:</strong> Интервью с сотрудниками, анализ организационной структуры, оценка компетенций.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-cogs"></i> Маркетинговая система</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Что проверяется:</strong> Система планирования, бюджетирования, контроля и анализа. Наличие CRM, системы аналитики, автоматизации.<br><br>
+                        <strong>Методы:</strong> Аудит информационных систем, проверка процессов сбора данных.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-chart-line"></i> Маркетинговая эффективность</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Что проверяется:</strong> KPI маркетинга (CAC, LTV, конверсия, NPS), рентабельность маркетинговых инвестиций (ROMI).<br><br>
+                        <strong>Методы:</strong> Финансовый анализ, расчет метрик, сравнительный анализ динамики.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <h4><i class="fas fa-boxes"></i> Комплекс маркетинга (4P)</h4>
+                    <i class="fas fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <strong>Product:</strong> Ассортимент, качество, упаковка, бренд<br>
+                        <strong>Price:</strong> Ценовая политика, скидки, ценовое позиционирование<br>
+                        <strong>Place:</strong> Каналы распределения, география присутствия, логистика<br>
+                        <strong>Promotion:</strong> Реклама, PR, digital-маркетинг, промоакции
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Task 4: Methods -->
+    <section id="methods" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">4</div>
+            <div>
+                <h2 class="task-title">Методы проведения аудита</h2>
+                <p class="section-desc">Инструментарий сбора и анализа информации</p>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Анализ документов</h3>
+                <p>Изучение маркетинговых планов, бюджетов, отчетов о продажах, договоров с агентствами, статистики рекламных кампаний.</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="95"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: #dbeafe; color: #2563eb;">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Интервью сотрудников</h3>
+                <p>Глубинные интервью с руководителем маркетинга, бренд-менеджерами, sales-менеджерами для выявления внутренних проблем.</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="90"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: #fef3c7; color: #d97706;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Опрос клиентов</h3>
+                <p>Quantitative: опрос удовлетворенности. Qualitative: фокус-группы для изучения восприятия бренда и мотивов покупки.</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="85"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: #fce7f3; color: #db2777;">
+                    <i class="fas fa-search-dollar"></i>
+                </div>
+                <h3>Анализ конкурентов</h3>
+                <p>Мониторинг цен, ассортимента, промо-активностей конкурентов. Mystery shopping в точках продаж.</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="88"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: #e0e7ff; color: #4f46e5;">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Анализ продаж</h3>
+                <p>ABC/XYZ-анализ ассортимента, анализ динамики по каналам, регионам, сегментам. Выявление "звезд" и "собак".</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="92"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon" style="background: #d1fae5; color: #059669;">
+                    <i class="fas fa-digital-tachograph"></i>
+                </div>
+                <h3>Digital-аналитика</h3>
+                <p>Аудит сайта (SEO, UX), анализ социальных сетей, эффективность контекстной рекламы, email-метрики.</p>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Важность</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="80"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Task 5: Organization -->
+    <section id="organization" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">5</div>
+            <div>
+                <h2 class="task-title">Организация аудита</h2>
+                <p class="section-desc">Ресурсное обеспечение и организационная структура</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Вопрос</th>
+                        <th>Решение</th>
+                        <th>Обоснование</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Кто проводит аудит?</strong></td>
+                        <td>Смешанная команда: внешний консультант (аудитор) + внутренние сотрудники</td>
+                        <td>Внешний эксперт обеспечивает объективность и свежий взгляд; внутренние сотрудники знают специфику бизнеса</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Необходимые ресурсы</strong></td>
+                        <td>
+                            • Бюджет: 300-500 тыс. руб.<br>
+                            • Персонал: 4-6 человек<br>
+                            • Время: 5 недель<br>
+                            • Доступ к данным и документам
+                        </td>
+                        <td>Соответствует масштабу компании (региональный игрок, 5 лет на рынке)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Сроки проведения</strong></td>
+                        <td>5 недель (25 рабочих дней)</td>
+                        <td>Оптимальный баланс между глубиной анализа и оперативностью получения результатов</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ожидаемые результаты</strong></td>
+                        <td>
+                            • Детальный отчет с выявленными проблемами<br>
+                            • SWOT-анализ<br>
+                            • План мероприятий (Roadmap)<br>
+                            • Прогноз эффекта от внедрения
+                        </td>
+                        <td>Документы должны быть практически применимыми, с четкими KPI и ответственными</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cards-grid" style="margin-top: 2rem;">
+            <div class="card">
+                <h3><i class="fas fa-users-cog" style="color: var(--primary);"></i> Состав аудиторской группы</h3>
+                <ul class="checklist">
+                    <li><i class="fas fa-check-circle check-icon"></i> Руководитель проекта (внешний консультант)</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Маркетолог-аналитик (внутренний)</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Представитель отдела продаж</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Финансовый аналитик</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-tools" style="color: var(--secondary);"></i> Необходимые инструменты</h3>
+                <ul class="checklist">
+                    <li><i class="fas fa-check-circle check-icon"></i> Доступ к CRM и ERP системам</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Google Analytics, Яндекс.Метрика</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Статистика рекламных кабинетов</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Опросные формы и чек-листы</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Task 6: Report -->
+    <section id="report" class="task-section animate-on-scroll">
+        <div class="task-header">
+            <div class="task-number">6</div>
+            <div>
+                <h2 class="task-title">Структура итогового отчета</h2>
+                <p class="section-desc">Документация результатов аудита</p>
+            </div>
+        </div>
+
+        <div style="background: var(--white); border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow);">
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">01.</span> Введение</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Цели и задачи аудита, методология, состав аудиторской группы, ограничения и допущения.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">02.</span> Анализ маркетинговой среды</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            PEST-анализ, тренды рынка безалкогольных напитков, изменения в поведении потребителей, регуляторные риски.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">03.</span> Анализ конкурентной среды</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Портрет ключевых конкурентов, их стратегии, сравнительный анализ 4P, карта позиционирования.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">04.</span> Оценка маркетинговой стратегии</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Анализ целевых сегментов, позиционирования, стратегического планирования и бюджетирования.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">05.</span> Анализ маркетингового комплекса (4P)</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Детальный разбор Product, Price, Place, Promotion с выявлением сильных и слабых сторон.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">06.</span> Выявленные проблемы</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Приоритизация проблем по степени влияния на бизнес, матрица "Срочность-Важность".
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">07.</span> Рекомендации и Roadmap</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Конкретные мероприятия с ответственными, сроками и ожидаемым эффектом. Краткосрочные (1-3 мес), среднесрочные (3-12 мес), долгосрочные (1-2 года).
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <h4><span style="color: var(--primary); margin-right: 0.5rem;">08.</span> Заключение</h4>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Ключевые выводы, ожидаемые результаты от внедрения рекомендаций, показатели успеха (KPI).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Summary -->
+    <section class="summary-section animate-on-scroll">
+        <div class="section-header" style="color: white; margin-bottom: 3rem;">
+            <h2 class="section-title" style="color: white;">Итоговый план аудита</h2>
+            <p style="color: var(--gray-600);">Комплексная стратегия восстановления позиций EcoDrink</p>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h4><i class="fas fa-bullseye"></i> Цели аудита</h4>
+                <ul>
+                    <li>Восстановление объема продаж</li>
+                    <li>Возврат доли рынка до 18%+</li>
+                    <li>Повышение эффективности рекламы</li>
+                    <li>Внедрение системной аналитики</li>
+                </ul>
+            </div>
+            <div class="summary-card">
+                <h4><i class="fas fa-tasks"></i> Ключевые этапы</h4>
+                <ul>
+                    <li>Подготовка (1 неделя)</li>
+                    <li>Сбор данных (2 недели)</li>
+                    <li>Анализ (1 неделя)</li>
+                    <li>Отчетность (1 неделя)</li>
+                </ul>
+            </div>
+            <div class="summary-card">
+                <h4><i class="fas fa-crosshairs"></i> Приоритеты</h4>
+                <ul>
+                    <li>Аудит конкурентной среды</li>
+                    <li>Оптимизация 4P</li>
+                    <li>Анализ эффективности каналов</li>
+                    <li>Разработка УТП</li>
+                </ul>
+            </div>
+            <div class="summary-card">
+                <h4><i class="fas fa-chart-pie"></i> Ожидаемые результаты</h4>
+                <ul>
+                    <li>План восстановления продаж</li>
+                    <li>Оптимизированный бюджет</li>
+                    <li>Система KPI и мониторинга</li>
+                    <li>Стратегия роста на 2 года</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print"></i>
+                Печать плана аудита
+            </button>
+            <button class="btn btn-outline" style="margin-left: 1rem; color: white; border-color: white;" onclick="scrollToTop()">
+                <i class="fas fa-arrow-up"></i>
+                Наверх
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 EcoDrink Marketing Audit. Практическое задание по планированию аудита.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem;">Разработано на основе методологии маркетингового аудита</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                acc.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate progress bars
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Add visible class to hero elements immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.hero .hero-badge, .hero h1, .hero-subtitle, .hero-stats').forEach(el => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
